@@ -271,7 +271,7 @@ function vsize(){return[vp.clientWidth,vp.clientHeight]}
 function clamp(){const[vw,vh]=vsize();k=Math.min(kMax,Math.max(kMin,k));const w=W*k,h=H*k;
   tx=w<=vw?(vw-w)/2:Math.min(0,Math.max(vw-w,tx));ty=h<=vh?(vh-h)/2:Math.min(0,Math.max(vh-h,ty))}
 function apply(){clamp();world.style.transform=`translate(${tx}px,${ty}px) scale(${k})`}
-function fit(){const[vw,vh]=vsize();kMin=Math.min(vw/W,vh/H);const cover=Math.max(vw/W,vh/H);k=Math.min(cover,kMin*2.4);tx=(vw-W*k)/2;ty=(vh-H*k)/2;apply()}
+function fit(){const[vw,vh]=vsize();kMin=Math.min(vw/W,vh/H);k=kMin;tx=(vw-W*k)/2;ty=(vh-H*k)/2;apply()}
 function zoomAt(cx,cy,nk){nk=Math.min(kMax,Math.max(kMin,nk));const wx=(cx-tx)/k,wy=(cy-ty)/k;k=nk;tx=cx-wx*k;ty=cy-wy*k;apply()}
 function toWorld(cx,cy){const r=vp.getBoundingClientRect();return[(cx-r.left-tx)/k,(cy-r.top-ty)/k]}
 let anim=null;
